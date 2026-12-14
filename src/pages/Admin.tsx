@@ -37,7 +37,6 @@ import {
   Globe,
   BookOpen,
   Target,
-  FileText,
   GitBranch,
   Layers
 } from 'lucide-react';
@@ -630,7 +629,7 @@ export function Admin() {
                     <ImageIcon className="w-3.5 h-3.5 text-amber-400" />
                     <span>Foto Profil Resmi Studio (Avatar / Potret Diri)</span>
                   </span>
-                  <span className="text-[10px] text-amber-400 font-mono">Tampil di About, Beranda, & CV Resume</span>
+                  <span className="text-[10px] text-amber-400 font-mono">Tampil di Beranda & Halaman About</span>
                 </label>
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
@@ -691,50 +690,10 @@ export function Admin() {
                     </div>
 
                     <p className="text-[11px] text-neutral-500 font-mono">
-                      * Foto ini otomatis tampil dengan bingkai editorial di halaman About, cuplikan beranda, serta pasfoto resmi di lembar CV / Resume A4.
+                      * Foto ini otomatis tampil di halaman About dan cuplikan beranda.
                     </p>
                   </div>
                 </div>
-              </div>
-
-              <div className="md:col-span-2 space-y-2 pt-2 border-t border-white/[0.06]">
-                <label className="text-xs font-mono text-neutral-300 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Link File CV / Resume Eksternal (Opsional)</span>
-                  </span>
-                  <span className="text-[10px] text-neutral-500 font-mono">Google Drive / Canva / Cloud Link</span>
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={profileForm.resumeUrl || ''}
-                    onChange={(e) => setProfileForm({ ...profileForm, resumeUrl: e.target.value })}
-                    onBlur={(e) => {
-                      const val = e.target.value.trim();
-                      if (val && !/^https?:\/\//i.test(val)) {
-                        setProfileForm({ ...profileForm, resumeUrl: `https://${val}` });
-                      }
-                    }}
-                    placeholder="https://drive.google.com/file/d/... atau https://my-resume.pdf"
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-white/10 bg-black/40 text-sm text-white focus:outline-none focus:border-white/30 font-mono"
-                  />
-                  {profileForm.resumeUrl && (
-                    <a
-                      href={profileForm.resumeUrl.startsWith('http') ? profileForm.resumeUrl : `https://${profileForm.resumeUrl}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-neutral-200 hover:text-white transition-all flex items-center gap-1.5 shrink-0"
-                      title="Uji buka link di tab baru"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Uji Link</span>
-                    </a>
-                  )}
-                </div>
-                <p className="text-[11px] text-neutral-400 font-mono">
-                  * Catatan: Jika dikosongkan, sistem secara otomatis merangkum data profil & portofolio Anda menjadi dokumen cetak PDF ATS-friendly. Jika Anda mengisi tautan di atas, pengunjung juga dapat membuka atau mengunduh file asli Anda langsung tanpa eror 404.
-                </p>
               </div>
             </div>
           </div>

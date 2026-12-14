@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { getAccentClasses } from '../utils/theme';
 
 export function Navbar() {
-  const { currentPath, navigate, data, openResumeModal } = usePortfolio();
+  const { currentPath, navigate, data } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const accent = getAccentClasses(data.settings.accentColor);
@@ -79,16 +79,6 @@ export function Navbar() {
 
         {/* Status indicator & Direct CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <button
-            id="nav-resume-btn"
-            onClick={openResumeModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs font-mono text-neutral-300 hover:text-white hover:border-white/30 transition-all cursor-pointer"
-            title="Pratinjau Resume / CV"
-          >
-            <FileText className="w-3.5 h-3.5 text-amber-400" />
-            <span>CV</span>
-          </button>
-
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.02] text-xs font-mono text-neutral-300">
             <span className={`w-1.5 h-1.5 rounded-full ${accent.dotBg} animate-pulse`} />
             <span>{data.profile.statusText || 'Available for Projects'}</span>
@@ -135,17 +125,6 @@ export function Navbar() {
             })}
 
             <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openResumeModal();
-                }}
-                className="w-full py-2.5 rounded-full text-center text-xs font-mono tracking-wide border border-white/15 bg-white/[0.04] text-neutral-200 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5 text-amber-400" />
-                <span>Unduh CV / Resume PDF</span>
-              </button>
-
               <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
                 <span className={`w-1.5 h-1.5 rounded-full ${accent.dotBg}`} />
                 <span>{data.profile.statusText}</span>

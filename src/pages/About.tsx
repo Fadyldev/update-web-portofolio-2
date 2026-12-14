@@ -8,15 +8,14 @@ import {
   ArrowRight,
   CheckCircle2,
   GitBranch,
-  Target,
-  FileText
+  Target
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { WORK_PROCESS_STEPS, CREATIVE_TOOLS, DEFAULT_ABOUT_CONTENT } from '../data/defaultData';
 import { getAccentClasses } from '../utils/theme';
 
 export function About() {
-  const { data, navigate, openResumeModal } = usePortfolio();
+  const { data, navigate } = usePortfolio();
   const accent = getAccentClasses(data.settings.accentColor);
   const about = {
     ...DEFAULT_ABOUT_CONTENT,
@@ -67,14 +66,6 @@ export function About() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/[0.02] text-xs font-mono tracking-widest text-neutral-400 hover:text-white uppercase transition-all cursor-pointer"
               >
                 <span>Buka Galeri Karya</span>
-              </button>
-              <button
-                onClick={openResumeModal}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/[0.02] text-xs font-mono tracking-widest text-neutral-300 hover:text-white hover:border-white/30 uppercase transition-all cursor-pointer"
-                title="Buka Lembar Curriculum Vitae / Resume"
-              >
-                <FileText className="w-3.5 h-3.5 text-amber-400" />
-                <span>Dokumen CV / Resume</span>
               </button>
             </div>
           </div>

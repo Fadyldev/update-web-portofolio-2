@@ -83,11 +83,6 @@ interface PortfolioContextType {
   removeToast: (id: string) => void;
   hasSeenOpening: boolean;
   setHasSeenOpening: (seen: boolean) => void;
-
-  // Global CV / Resume Modal Controls
-  isResumeOpen: boolean;
-  openResumeModal: () => void;
-  closeResumeModal: () => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextType | undefined>(undefined);
@@ -166,11 +161,6 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
     return false;
   });
-
-  // Global CV / Resume Modal State
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const openResumeModal = () => setIsResumeOpen(true);
-  const closeResumeModal = () => setIsResumeOpen(false);
 
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -955,9 +945,6 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         removeToast,
         hasSeenOpening,
         setHasSeenOpening,
-        isResumeOpen,
-        openResumeModal,
-        closeResumeModal,
       }}
     >
       {children}

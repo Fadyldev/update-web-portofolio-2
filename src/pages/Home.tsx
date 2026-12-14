@@ -4,7 +4,6 @@ import {
   ArrowRight, 
   ArrowUpRight, 
   Sparkles, 
-  FileText,
   MessageCircle,
   Copy,
   Check,
@@ -16,7 +15,7 @@ import { ProjectCategoryFallback } from '../components/ProjectCategoryFallback';
 import { DEFAULT_ABOUT_CONTENT } from '../data/defaultData';
 
 export function Home() {
-  const { data, navigate, openResumeModal } = usePortfolio();
+  const { data, navigate } = usePortfolio();
   const accent = getAccentClasses(data.settings.accentColor);
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -160,16 +159,6 @@ export function Home() {
             >
               <span>Hubungi Fadiyel</span>
               <ArrowUpRight className="w-4 h-4 opacity-60" />
-            </button>
-
-            <button
-              id="hero-resume-btn"
-              onClick={openResumeModal}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/10 hover:border-white/30 bg-white/[0.03] hover:bg-white/[0.06] text-sm text-neutral-200 hover:text-white transition-all cursor-pointer"
-              title="Pratinjau & Unduh Resume / CV"
-            >
-              <FileText className="w-4 h-4 text-amber-400" />
-              <span>Unduh CV / Resume</span>
             </button>
           </motion.div>
         </div>
@@ -424,13 +413,14 @@ export function Home() {
           </div>
 
           {/* Bottom view all works prompt */}
-          <div className="text-center pt-4">
+          <div className="text-center pt-6">
             <button
+              id="explore-all-projects-btn"
               onClick={() => navigate('/works')}
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-full border border-white/10 hover:border-white/25 bg-white/[0.02] text-xs font-mono tracking-widest text-neutral-300 hover:text-white uppercase transition-all cursor-pointer"
+              className={`group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border ${accent.ctaGradient} text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 cursor-pointer`}
             >
               <span>Explore All Projects</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
